@@ -1,0 +1,79 @@
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.skeleton-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.skeleton-image {
+  height: 220px;
+  background: #eee;
+  animation: skeletonLoading 1.3s infinite;
+}
+
+.skeleton-content {
+  padding: 18px;
+}
+
+.skeleton-line {
+  height: 15px;
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 5px;
+  background: #eee;
+  animation: skeletonLoading 1.3s infinite;
+}
+
+.skeleton-line.short {
+  width: 35%;
+}
+
+.skeleton-line.medium {
+  width: 65%;
+}
+
+.skeleton-line.price {
+  width: 40%;
+  height: 22px;
+}
+
+.skeleton-button {
+  height: 42px;
+  margin-top: 20px;
+  border-radius: 8px;
+  background: #eee;
+  animation: skeletonLoading 1.3s infinite;
+}
+
+@keyframes skeletonLoading {
+  0% {
+    background-color: #eee;
+  }
+
+  50% {
+    background-color: #f8f8f8;
+  }
+
+  100% {
+    background-color: #eee;
+  }
+}
+
+@media (max-width: 900px) {
+  .skeleton-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}

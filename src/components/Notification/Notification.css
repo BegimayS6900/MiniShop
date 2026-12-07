@@ -1,0 +1,68 @@
+
+.notification {
+  position: fixed;
+  top: 95px;
+  right: 25px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 280px;
+  padding: 16px 20px;
+
+  border-radius: 12px;
+  background: white;
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+
+  animation: slideIn 0.3s ease;
+}
+
+.notification span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.notification.success {
+  color: #16a34a;
+  border-left: 4px solid #16a34a;
+}
+
+.notification.error {
+  color: #dc2626;
+  border-left: 4px solid #dc2626;
+}
+
+.notification button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .notification {
+    right: 12px;
+    left: 12px;
+    min-width: auto;
+  }
+}
