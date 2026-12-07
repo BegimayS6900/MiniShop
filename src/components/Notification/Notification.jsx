@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { CheckCircle, AlertCircle, X } from "lucide-react";
 
@@ -20,7 +19,7 @@ const Notification = () => {
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [notification]);
+  }, [notification, hideNotification]);
 
   if (!notification) return null;
 
