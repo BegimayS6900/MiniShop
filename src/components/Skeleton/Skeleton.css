@@ -1,11 +1,13 @@
 
 .skeleton-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 25px;
+  width: 100%;
 }
 
 .skeleton-card {
+  min-width: 0;
   overflow: hidden;
   background: white;
   border-radius: 14px;
@@ -53,27 +55,85 @@
 }
 
 @keyframes skeletonLoading {
-  0% {
+  0%, 100% {
     background-color: #eee;
   }
-
   50% {
     background-color: #f8f8f8;
   }
+}
 
-  100% {
-    background-color: #eee;
+/* Ноутбуки и небольшие компьютеры */
+@media (max-width: 1200px) {
+  .skeleton-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
+/* Планшеты */
 @media (max-width: 900px) {
   .skeleton-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .skeleton-image {
+    height: 200px;
   }
 }
 
+/* Мобильные устройства */
 @media (max-width: 550px) {
   .skeleton-grid {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .skeleton-image {
+    height: 190px;
+  }
+
+  .skeleton-content {
+    padding: 15px;
+  }
+}
+
+/* Маленькие смартфоны */
+@media (max-width: 375px) {
+  .skeleton-grid {
+    gap: 12px;
+  }
+
+  .skeleton-card {
+    border-radius: 10px;
+  }
+
+  .skeleton-image {
+    height: 170px;
+  }
+
+  .skeleton-content {
+    padding: 12px;
+  }
+
+  .skeleton-line {
+    margin-bottom: 11px;
+  }
+
+  .skeleton-button {
+    height: 38px;
+    margin-top: 15px;
+  }
+}
+
+/* Минимальная ширина 320px */
+@media (max-width: 320px) {
+  .skeleton-image {
+    height: 150px;
+  }
+
+  .skeleton-content {
+    padding: 10px;
   }
 }

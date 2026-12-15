@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
 import {
   User,
@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   CalendarDays,
   Package,
+  LogOut,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -17,12 +18,13 @@ import { useCart } from "../../context/CartContext";
 import "./DashboardPage.css";
 
 const DashboardPage = () => {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const { cartCount, cartTotal } = useCart();
+
+  const navigate = useNavigate();
 
   const [orders, setOrders] = useState([]);
 
-  // Загружаем историю заказов
   useEffect(() => {
     try {
       const savedOrders = JSON.parse(
@@ -35,10 +37,14 @@ const DashboardPage = () => {
     }
   }, []);
 
-  // Если пользователь не авторизован
   if (!user) {
     return <Navigate to="/login" replace />;
   }
+
+  const handleLogout = () => {
+    logout();
+    navigate("/", { replace: true });
+  };
 
   return (
     <main className="dashboard-page">
@@ -58,8 +64,18 @@ const DashboardPage = () => {
             <p>Добро пожаловать в MiniShop.</p>
           </div>
 
-          <div className="dashboard-avatar">
-            <User size={35} />
+          <div className="dashboard-heading-right">
+            <div className="dashboard-avatar">
+              <User size={35} />
+            </div>
+
+            <button
+              className="dashboard-logout"
+              onClick={handleLogout}
+            >
+              <LogOut size={18} />
+              Выйти
+            </button>
           </div>
         </div>
 
@@ -179,7 +195,6 @@ const DashboardPage = () => {
                 >
 
                   <div className="dashboard-order-header">
-
                     <div>
                       <h3>
                         Заказ №{order.id || index + 1}
@@ -197,13 +212,10 @@ const DashboardPage = () => {
                     <span className="dashboard-order-status">
                       {order.status || "В обработке"}
                     </span>
-
                   </div>
 
                   <div className="dashboard-order-products">
-
                     {order.items?.map((item, i) => (
-
                       <div
                         className="dashboard-order-product"
                         key={i}
@@ -216,11 +228,8 @@ const DashboardPage = () => {
                           {item.quantity || 1} × $
                           {Number(item.price || 0).toFixed(2)}
                         </span>
-
                       </div>
-
                     ))}
-
                   </div>
 
                   <div className="dashboard-order-footer">
@@ -235,11 +244,9 @@ const DashboardPage = () => {
                   </div>
 
                 </div>
-
               ))}
 
             </div>
-
           )}
 
           {orders.length > 0 && (

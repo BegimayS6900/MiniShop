@@ -1,4 +1,8 @@
 
+/* ==============================
+   NOTIFICATION
+============================== */
+
 .notification {
   position: fixed;
   top: 95px;
@@ -9,21 +13,29 @@
   align-items: center;
   gap: 12px;
 
+  width: max-content;
+  max-width: 420px;
   min-width: 280px;
+
   padding: 16px 20px;
 
   border-radius: 12px;
-  background: white;
+  background: #fff;
 
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
 
   animation: slideIn 0.3s ease;
+  box-sizing: border-box;
 }
 
 .notification span {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 .notification.success {
@@ -38,14 +50,25 @@
 
 .notification button {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
 
+  padding: 5px;
   border: none;
   background: transparent;
   color: #777;
+
   cursor: pointer;
 }
+
+.notification button:hover {
+  color: #222;
+}
+
+/* ==============================
+   ANIMATION
+============================== */
 
 @keyframes slideIn {
   from {
@@ -59,10 +82,102 @@
   }
 }
 
-@media (max-width: 480px) {
+/* ==============================
+   LARGE SCREENS
+============================== */
+
+@media (min-width: 1600px) {
   .notification {
+    top: 110px;
+    right: 40px;
+    max-width: 450px;
+    padding: 18px 22px;
+  }
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 768px) {
+  .notification {
+    top: 85px;
+    right: 20px;
+    max-width: 380px;
+    min-width: 260px;
+    padding: 14px 16px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 550px) {
+  .notification {
+    top: 80px;
     right: 12px;
     left: 12px;
-    min-width: auto;
+
+    width: auto;
+    max-width: none;
+    min-width: 0;
+
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .notification span {
+    font-size: 13px;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 360px) {
+  .notification {
+    top: 70px;
+    right: 10px;
+    left: 10px;
+
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .notification span {
+    font-size: 12px;
+  }
+
+  .notification button {
+    padding: 4px;
+  }
+}
+
+/* ==============================
+   320px PROTECTION
+============================== */
+
+@media (max-width: 320px) {
+  .notification {
+    right: 8px;
+    left: 8px;
+    padding: 11px 10px;
+  }
+
+  .notification span {
+    font-size: 11px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation: none;
   }
 }

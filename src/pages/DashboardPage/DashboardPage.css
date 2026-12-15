@@ -298,3 +298,39 @@
     font-size: 15px;
   }
 }
+
+
+
+.dashboard-heading-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dashboard-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.dashboard-logout:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .dashboard-heading-right {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}

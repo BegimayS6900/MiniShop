@@ -1,4 +1,3 @@
-
 import React from "react";
 
 import {
@@ -24,6 +23,8 @@ import LoginPage from "./pages/LoginPage/LoginPage";
 import RegisterPage from "./pages/RegisterPage/RegisterPage";
 import DashboardPage from "./pages/DashboardPage/DashboardPage";
 import CheckoutPage from "./pages/CheckoutPage/CheckoutPage";
+import ProfilePage from "./pages/ProfilePage/ProfilePage";
+import OrdersPage from "./pages/OrdersPage/OrdersPage";
 
 
 function App() {
@@ -73,9 +74,23 @@ function App() {
               />
 
               <Route
-  path="/checkout"
-  element={<CheckoutPage />}
-/>
+                path="/orders"
+                element={
+                  <ProtectedRoute>
+                    <OrdersPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/checkout"
+                element={<CheckoutPage />}
+              />
+
+              <Route
+                path="/profile"
+                element={<ProfilePage />}
+              />
             </Routes>
 
           </NotificationProvider>
