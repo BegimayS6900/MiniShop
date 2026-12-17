@@ -152,7 +152,7 @@ export const en = {
     myCart: "My Cart",
     currentCart: "Current cart",
     itemsCount: "Items: {{count}}",
-    sum: "Amount: ${{amount}}",
+   sum: "Amount: {{amount}} USD",
     openCart: "Open cart →",
     orderHistory: "Order History",
     noOrdersTitle: "No orders yet",

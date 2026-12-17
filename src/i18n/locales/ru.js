@@ -152,7 +152,7 @@ export const ru = {
     myCart: "Моя корзина",
     currentCart: "Текущая корзина",
     itemsCount: "Товаров: {{count}}",
-    sum: "Сумма: ${{amount}}",
+    sum: "Сумма: {{amount}} USD",
     openCart: "Открыть корзину →",
     orderHistory: "История заказов",
     noOrdersTitle: "Пока нет заказов",
