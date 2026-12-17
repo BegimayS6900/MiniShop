@@ -1,9 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "../../context/CartContext";
 import "./CartPage.css";
 
 const CartPage = () => {
+  const { t } = useTranslation();
+
   const {
     cart,
     increaseQuantity,
@@ -12,17 +16,24 @@ const CartPage = () => {
     cartTotal,
   } = useCart();
 
+  const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   if (cart.length === 0) {
     return (
       <main className="cart-page">
-        <div className="cart-empty">
-          <h1>Корзина пуста</h1>
-          <p>Добавьте товары, чтобы оформить покупку.</p>
+        <motion.div
+          className="cart-empty"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <h1>{t("cart.emptyTitle")}</h1>
+          <p>{t("cart.emptyDescription")}</p>
 
           <Link to="/" className="cart-continue">
-            Перейти к товарам
+            {t("cart.goToProducts")}
           </Link>
-        </div>
+        </motion.div>
       </main>
     );
   }
@@ -30,65 +41,93 @@ const CartPage = () => {
   return (
     <main className="cart-page">
       <div className="cart-container">
-        <h1>Моя корзина</h1>
+        <motion.h1
+          initial={{ opacity: 0, y: -15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          {t("cart.title")}
+        </motion.h1>
 
         <div className="cart-content">
           <div className="cart-items">
-            {cart.map((item) => (
-              <div className="cart-item" key={item.id}>
-                <img src={item.thumbnail} alt={item.title} />
+            <AnimatePresence>
+              {cart.map((item) => (
+                <motion.div
+                  className="cart-item"
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20, scale: 0.95 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <img src={item.thumbnail} alt={item.title} />
 
-                <div className="cart-item-info">
-                  <h3>{item.title}</h3>
-                  <p>${item.price}</p>
+                  <div className="cart-item-info">
+                    <h3>{item.title}</h3>
+                    <p>${item.price}</p>
 
-                  <div className="quantity-controls">
-                    <button onClick={() => decreaseQuantity(item.id)}>
-                      −
-                    </button>
+                    <div className="quantity-controls">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.85 }}
+                        onClick={() => decreaseQuantity(item.id)}
+                      >
+                        −
+                      </motion.button>
 
-                    <span>{item.quantity}</span>
+                      <span>{item.quantity}</span>
 
-                    <button onClick={() => increaseQuantity(item.id)}>
-                      +
-                    </button>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.85 }}
+                        onClick={() => increaseQuantity(item.id)}
+                      >
+                        +
+                      </motion.button>
+                    </div>
                   </div>
-                </div>
 
-                <div className="cart-item-actions">
-                  <strong>
-                    ${(item.price * item.quantity).toFixed(2)}
-                  </strong>
+                  <div className="cart-item-actions">
+                    <strong>
+                      ${(item.price * item.quantity).toFixed(2)}
+                    </strong>
 
-                  <button
-                    className="remove-button"
-                    onClick={() => removeFromCart(item.id)}
-                  >
-                    Удалить
-                  </button>
-                </div>
-              </div>
-            ))}
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.92 }}
+                      className="remove-button"
+                      onClick={() => removeFromCart(item.id)}
+                    >
+                      {t("cart.remove")}
+                    </motion.button>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
 
-          <aside className="cart-summary">
-            <h2>Итого</h2>
+          <motion.aside
+            className="cart-summary"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.1 }}
+          >
+            <h2>{t("cart.summaryTitle")}</h2>
 
-            <p>
-              Товаров:{" "}
-              {cart.reduce((sum, item) => sum + item.quantity, 0)}
-            </p>
+            <p>{t("cart.itemsCount", { count: totalItemsCount })}</p>
 
             <h3>${cartTotal.toFixed(2)}</h3>
 
             <Link to="/checkout" className="checkout-button">
-              Оформить заказ
+              {t("cart.checkout")}
             </Link>
 
             <Link to="/" className="continue-link">
-              Продолжить покупки
+              {t("cart.continueShopping")}
             </Link>
-          </aside>
+          </motion.aside>
         </div>
       </div>
     </main>

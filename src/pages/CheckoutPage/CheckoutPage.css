@@ -97,3 +97,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+
+.checkout-profile-note {
+  margin: -15px 0 25px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.checkout-profile-note a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.checkout-profile-note a:hover {
+  text-decoration: underline;
+}

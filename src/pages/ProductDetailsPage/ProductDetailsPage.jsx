@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 import { useCart } from "../../context/CartContext";
 import { useNotification } from "../../context/NotificationContext";
 import { getProductById } from "../../services/productService";
@@ -7,7 +9,8 @@ import "./ProductDetailsPage.css";
 
 const ProductDetailsPage = () => {
   const { id } = useParams();
-  const { addToCart } = useCart();
+  const { t, i18n } = useTranslation();
+  const { cart, addToCart, removeFromCart } = useCart();
   const { showNotification } = useNotification();
 
   const [product, setProduct] = useState(null);
@@ -23,17 +26,19 @@ const ProductDetailsPage = () => {
         const data = await getProductById(id);
         setProduct(data);
       } catch (err) {
-        setError("Не удалось загрузить товар. Попробуйте ещё раз.");
+        setError(t("productDetails.loadError"));
       } finally {
         setLoading(false);
       }
     };
 
     fetchProduct();
-  }, [id]);
+  }, [id, i18n.language, t]);
 
   if (loading) {
-    return <div className="details-message">Загрузка товара...</div>;
+    return (
+      <div className="details-message">{t("productDetails.loading")}</div>
+    );
   }
 
   if (error) {
@@ -41,72 +46,145 @@ const ProductDetailsPage = () => {
   }
 
   if (!product) {
-    return <div className="details-message">Товар не найден.</div>;
+    return (
+      <div className="details-message">{t("productDetails.notFound")}</div>
+    );
   }
+
+  // Проверяем, есть ли этот товар уже в корзине
+  const isInCart = cart.some((item) => item.id === product.id);
+
+  // Расчет цены со скидкой
+  const discount = product.discountPercentage || 0;
+  const discountedPrice = Number(
+    (product.price * (1 - discount / 100)).toFixed(2)
+  );
+
+  const handleCartToggle = () => {
+    if (isInCart) {
+      removeFromCart(product.id);
+      showNotification(
+        t("notifications.removedFromCart", { title: product.title }),
+        "error"
+      );
+    } else {
+      addToCart({ ...product, price: discountedPrice });
+      showNotification(
+        t("notifications.addedToCart", { title: product.title }),
+        "success"
+      );
+    }
+  };
 
   return (
     <main className="details-page">
       <div className="details-container">
         <Link to="/" className="back-link">
-          ← Вернуться к товарам
+          {t("productDetails.backToProducts")}
         </Link>
 
-        <div className="details-card">
-          <div className="details-image">
+        <motion.div
+          className="details-card"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+        >
+          <motion.div
+            className="details-image"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+          >
             <img src={product.thumbnail} alt={product.title} />
-          </div>
+          </motion.div>
 
-          <div className="details-info">
+          <motion.div
+            className="details-info"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+          >
             <span className="details-category">
-              {product.category}
+              {t(`categories.${product.category}`, {
+                defaultValue: product.category,
+              })}
             </span>
 
             <h1>{product.title}</h1>
 
-            <p className="details-description">
-              {product.description}
-            </p>
+            <p className="details-description">{product.description}</p>
 
-            <div className="details-rating">
-              ⭐ {product.rating} / 5
-            </div>
+            <div className="details-rating">⭐ {product.rating} / 5</div>
 
             <div className="details-price">
-              ${product.price}
+              {discount > 0 ? (
+                <>
+                  <span>${discountedPrice}</span>
+                  <span
+                    style={{
+                      textDecoration: "line-through",
+                      color: "#999",
+                      fontSize: "20px",
+                      marginLeft: "12px",
+                      fontWeight: "500",
+                    }}
+                  >
+                    ${product.price}
+                  </span>
+                </>
+              ) : (
+                <span>${product.price}</span>
+              )}
             </div>
 
             <div className="details-extra">
               <p>
-                <strong>Бренд:</strong> {product.brand || "Не указан"}
+                <strong>{t("productDetails.brand")}</strong>{" "}
+                {product.brand || t("productDetails.notSpecified")}
               </p>
 
               <p>
-                <strong>В наличии:</strong> {product.stock} шт.
+                <strong>{t("productDetails.inStock")}</strong>{" "}
+                {t("productDetails.pcs", { count: product.stock })}
               </p>
 
               <p>
-                <strong>Скидка:</strong> {product.discountPercentage}%
+                <strong>{t("productDetails.discount")}</strong> {discount}%
               </p>
             </div>
 
-            <Link to="/" className="details-button">
-              Продолжить покупки
-            </Link>
-            <button
-              type="button"
-              className="details-button"
-              onClick={() => {
-                addToCart(product);
-                showNotification(
-                  "Товар добавлен в корзину!",
-                  "success"
-                );
+            <div
+              style={{
+                display: "flex",
+                gap: "12px",
+                flexWrap: "wrap",
+                width: "100%",
               }}
             >
-              Добавить в корзину
-            </button>
-          </div>
-        </div>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                className={`details-button ${
+                  isInCart ? "remove-from-cart" : ""
+                }`}
+                onClick={handleCartToggle}
+              >
+                {isInCart
+                  ? t("productDetails.removeFromCart")
+                  : t("productDetails.addToCart")}
+              </motion.button>
+
+              <Link
+                to="/"
+                className="details-button"
+                style={{ background: "#eff4ff", color: "#2563eb" }}
+              >
+                {t("productDetails.continueShopping")}
+              </Link>
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
     </main>
   );

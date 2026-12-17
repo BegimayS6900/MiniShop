@@ -1,10 +1,13 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 
 import {
   User,
   Mail,
+  Phone,
+  MapPin,
   ShoppingBag,
   ShieldCheck,
   CalendarDays,
@@ -18,6 +21,7 @@ import { useCart } from "../../context/CartContext";
 import "./DashboardPage.css";
 
 const DashboardPage = () => {
+  const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
   const { cartCount, cartTotal } = useCart();
 
@@ -25,43 +29,73 @@ const DashboardPage = () => {
 
   const [orders, setOrders] = useState([]);
 
+  // Загрузка заказов текущего пользователя
   useEffect(() => {
     try {
       const savedOrders = JSON.parse(
         localStorage.getItem("orders") || "[]"
       );
 
-      setOrders(Array.isArray(savedOrders) ? savedOrders : []);
-    } catch {
+      if (!Array.isArray(savedOrders) || !user) {
+        setOrders([]);
+        return;
+      }
+
+      const userOrders = savedOrders
+        .filter((order) => String(order.userId) === String(user.id))
+        .sort(
+          (a, b) =>
+            new Date(b.date).getTime() - new Date(a.date).getTime()
+        );
+
+      setOrders(userOrders);
+    } catch (error) {
+      console.error("Ошибка загрузки заказов:", error);
       setOrders([]);
     }
-  }, []);
+  }, [user]);
 
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
+  // Выход из аккаунта
   const handleLogout = () => {
     logout();
     navigate("/", { replace: true });
   };
+
+  // Форматирование статуса заказа (поддерживает и старые записи на русском, и новый ключ "processing")
+  const getOrderStatusLabel = (status) => {
+    if (!status || status === "processing" || status === "В обработке") {
+      return t("dashboard.statusProcessing");
+    }
+    return status;
+  };
+
+  const currentLocale = i18n.language?.startsWith("en") ? "en-US" : "ru-RU";
 
   return (
     <main className="dashboard-page">
       <div className="dashboard-container">
 
         {/* Приветствие */}
-        <div className="dashboard-heading">
+        <motion.div
+          className="dashboard-heading"
+          initial={{ opacity: 0, y: -15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+        >
           <div>
-            <span className="dashboard-label">
-              ЛИЧНЫЙ КАБИНЕТ
-            </span>
+            <span className="dashboard-label">{t("dashboard.label")}</span>
 
             <h1>
-              Привет, {user.firstName || user.username}!
+              {t("dashboard.greeting", {
+                name: user.firstName || user.username,
+              })}
             </h1>
 
-            <p>Добро пожаловать в MiniShop.</p>
+            <p>{t("dashboard.welcome")}</p>
           </div>
 
           <div className="dashboard-heading-right">
@@ -69,51 +103,63 @@ const DashboardPage = () => {
               <User size={35} />
             </div>
 
-            <button
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.95 }}
               className="dashboard-logout"
               onClick={handleLogout}
             >
               <LogOut size={18} />
-              Выйти
-            </button>
+              {t("dashboard.logout")}
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Статистика */}
-        <div className="dashboard-stats">
-
+        <motion.div
+          className="dashboard-stats"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.1 }}
+        >
           <div className="dashboard-stat">
             <ShoppingBag size={25} />
-            <span>Товаров в корзине</span>
+            <span>{t("dashboard.cartItemsStat")}</span>
             <strong>{cartCount}</strong>
           </div>
 
           <div className="dashboard-stat">
             <ShieldCheck size={25} />
-            <span>Статус аккаунта</span>
-            <strong>Активен</strong>
+            <span>{t("dashboard.accountStatusStat")}</span>
+            <strong>{t("dashboard.statusActive")}</strong>
           </div>
 
           <div className="dashboard-stat">
             <Package size={25} />
-            <span>Мои заказы</span>
+            <span>{t("dashboard.myOrdersStat")}</span>
             <strong>{orders.length}</strong>
           </div>
-
-        </div>
+        </motion.div>
 
         {/* Информация об аккаунте */}
-        <section className="dashboard-section">
-          <h2>Информация об аккаунте</h2>
+        <motion.section
+          className="dashboard-section"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.15 }}
+        >
+          <h2>{t("dashboard.accountInfo")}</h2>
 
           <div className="profile-card">
-
             <div className="profile-row">
               <User size={20} />
               <div>
-                <span>Имя пользователя</span>
+                <span>{t("dashboard.fullName")}</span>
                 <strong>
-                  {user.firstName} {user.lastName}
+                  {[user.firstName, user.lastName]
+                    .filter(Boolean)
+                    .join(" ") || t("dashboard.notSpecified")}
                 </strong>
               </div>
             </div>
@@ -121,107 +167,129 @@ const DashboardPage = () => {
             <div className="profile-row">
               <User size={20} />
               <div>
-                <span>Username</span>
-                <strong>{user.username}</strong>
+                <span>{t("dashboard.username")}</span>
+                <strong>{user.username || t("dashboard.notSpecified")}</strong>
               </div>
             </div>
 
             <div className="profile-row">
               <Mail size={20} />
               <div>
-                <span>Email</span>
-                <strong>{user.email || "Не указан"}</strong>
+                <span>{t("dashboard.email")}</span>
+                <strong>{user.email || t("dashboard.notSpecified")}</strong>
               </div>
             </div>
 
+            <div className="profile-row">
+              <Phone size={20} />
+              <div>
+                <span>{t("dashboard.phone")}</span>
+                <strong>{user.phone || t("dashboard.notSpecified")}</strong>
+              </div>
+            </div>
+
+            <div className="profile-row">
+              <MapPin size={20} />
+              <div>
+                <span>{t("dashboard.address")}</span>
+                <strong>{user.address || t("dashboard.notSpecified")}</strong>
+              </div>
+            </div>
           </div>
 
           <Link to="/profile" className="dashboard-link">
-            Редактировать профиль →
+            {t("dashboard.editProfile")}
           </Link>
-        </section>
+        </motion.section>
 
         {/* Корзина */}
-        <section className="dashboard-section">
-          <h2>Моя корзина</h2>
+        <motion.section
+          className="dashboard-section"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.2 }}
+        >
+          <h2>{t("dashboard.myCart")}</h2>
 
           <div className="dashboard-order">
             <div>
-              <strong>Текущая корзина</strong>
-
-              <p>Товаров: {cartCount}</p>
-
+              <strong>{t("dashboard.currentCart")}</strong>
+              <p>{t("dashboard.itemsCount", { count: cartCount })}</p>
               <p>
-                Сумма: $
-                {Number(cartTotal || 0).toFixed(2)}
+                {t("dashboard.sum", {
+                  amount: Number(cartTotal || 0).toFixed(2),
+                })}
               </p>
             </div>
 
             <Link to="/cart" className="dashboard-link">
-              Открыть корзину →
+              {t("dashboard.openCart")}
             </Link>
           </div>
-        </section>
+        </motion.section>
 
         {/* История заказов */}
-        <section className="dashboard-section">
-          <h2>История заказов</h2>
+        <motion.section
+          className="dashboard-section"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.25 }}
+        >
+          <h2>{t("dashboard.orderHistory")}</h2>
 
           {orders.length === 0 ? (
-
             <div className="dashboard-empty">
               <ShoppingBag size={40} />
-
-              <h3>Пока нет заказов</h3>
-
-              <p>
-                Здесь будут отображаться ваши оформленные заказы.
-              </p>
+              <h3>{t("dashboard.noOrdersTitle")}</h3>
+              <p>{t("dashboard.noOrdersSubtitle")}</p>
 
               <Link to="/" className="dashboard-link">
-                Перейти к покупкам →
+                {t("dashboard.goToShopping")}
               </Link>
             </div>
-
           ) : (
-
             <div className="dashboard-orders-list">
-
               {orders.map((order, index) => (
-
-                <div
+                <motion.div
                   className="dashboard-order-card"
                   key={order.id || index}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
                 >
-
+                  {/* Заголовок заказа */}
                   <div className="dashboard-order-header">
                     <div>
                       <h3>
-                        Заказ №{order.id || index + 1}
+                        {t("dashboard.orderNumber", {
+                          id: order.id || index + 1,
+                        })}
                       </h3>
 
                       <span className="dashboard-order-date">
                         <CalendarDays size={15} />
-
                         {order.date
-                          ? new Date(order.date).toLocaleDateString("ru-RU")
-                          : "Дата не указана"}
+                          ? new Date(order.date).toLocaleDateString(
+                              currentLocale
+                            )
+                          : t("dashboard.dateNotSpecified")}
                       </span>
                     </div>
 
                     <span className="dashboard-order-status">
-                      {order.status || "В обработке"}
+                      {getOrderStatusLabel(order.status)}
                     </span>
                   </div>
 
+                  {/* Товары заказа */}
                   <div className="dashboard-order-products">
                     {order.items?.map((item, i) => (
                       <div
                         className="dashboard-order-product"
-                        key={i}
+                        key={item.id || i}
                       >
                         <span>
-                          {item.title || item.name || "Товар"}
+                          {item.title || item.name || t("dashboard.product")}
                         </span>
 
                         <span>
@@ -232,8 +300,35 @@ const DashboardPage = () => {
                     ))}
                   </div>
 
+                  {/* Данные покупателя */}
+                                    {/* Данные покупателя */}
+                  <div className="dashboard-order-customer">
+                    <p>
+                      <strong>{t("dashboard.recipient")}</strong>{" "}
+                      {order.customer?.name || t("dashboard.notSpecified")}
+                    </p>
+
+                    <p>
+                      <strong>{t("dashboard.recipientPhone")}</strong>{" "}
+                      {order.customer?.phone || t("dashboard.notSpecified")}
+                    </p>
+
+                    <p>
+                      <strong>{t("dashboard.recipientAddress")}</strong>{" "}
+                      {order.customer?.address || t("dashboard.notSpecified")}
+                    </p>
+
+                    <p>
+                      <strong>{t("dashboard.payment")}</strong>{" "}
+                      {order.payment === "card"
+                        ? t("checkout.paymentCard")
+                        : t("checkout.paymentCash")}
+                    </p>
+                  </div>
+
+                  {/* Итог заказа */}
                   <div className="dashboard-order-footer">
-                    <strong>Итого:</strong>
+                    <strong>{t("dashboard.total")}</strong>
 
                     <strong>
                       $
@@ -242,20 +337,17 @@ const DashboardPage = () => {
                       ).toFixed(2)}
                     </strong>
                   </div>
-
-                </div>
+                </motion.div>
               ))}
-
             </div>
           )}
 
           {orders.length > 0 && (
             <Link to="/orders" className="dashboard-link">
-              Посмотреть все заказы →
+              {t("dashboard.viewAllOrders")}
             </Link>
           )}
-
-        </section>
+        </motion.section>
 
       </div>
     </main>

@@ -4,7 +4,7 @@
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .header-container {
@@ -12,22 +12,28 @@
   min-height: 75px;
   margin: 0 auto;
   padding: 0 20px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
 }
 
+/* LOGO */
+
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
+
   color: #2563eb;
   font-size: 23px;
   font-weight: 800;
   text-decoration: none;
   flex-shrink: 0;
 }
+
+/* DESKTOP NAVIGATION */
 
 .header-nav {
   display: flex;
@@ -39,10 +45,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+
   color: #333333;
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
+
   transition: color 0.2s ease;
   white-space: nowrap;
 }
@@ -50,6 +58,8 @@
 .header-nav a:hover {
   color: #2563eb;
 }
+
+/* CART */
 
 .cart-link {
   position: relative;
@@ -59,37 +69,42 @@
   min-width: 21px;
   height: 21px;
   padding: 0 6px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   border-radius: 50px;
   background: #2563eb;
   color: #ffffff;
+
   font-size: 12px;
   font-weight: 700;
 }
+
+/* USER */
 
 .user-name {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #2563eb;
-  text-decoration: none;
+
+  color: #2563eb !important;
   font-weight: 600;
-  transition: color 0.2s ease;
+  text-decoration: none;
 }
 
-.user-name:hover {
-  color: #1d4ed8;
-}
+/* LOGIN */
 
 .login-link {
   padding: 10px 22px;
   color: #ffffff !important;
   background: #2563eb;
   border-radius: 9px;
+
   text-decoration: none;
   font-weight: 600;
+
   transition: background 0.2s ease;
 }
 
@@ -97,39 +112,188 @@
   background: #1d4ed8;
 }
 
-.logout-button {
-  display: inline-flex;
+/* LANGUAGE SWITCHER (DESKTOP) */
+
+.lang-switcher {
+  display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border: none;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 8px;
-  background: #fee2e2;
-  color: #b91c1c;
-  font-size: 14px;
+  background: #f1f5f9;
+}
+
+.lang-switcher button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
   font-weight: 600;
+  color: #64748b;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.lang-switcher button:hover {
+  color: #2563eb;
+}
+
+.lang-switcher button.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.lang-divider {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+/* BURGER BUTTON */
+
+.burger-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #2563eb;
+
   cursor: pointer;
   transition: background 0.2s ease;
-  white-space: nowrap;
 }
 
-.logout-button:hover {
-  background: #fecaca;
+.burger-button:hover {
+  background: #dbeafe;
 }
+
+/* MOBILE MENU */
+
+.mobile-nav {
+  display: none;
+}
+
+/* TABLET AND MOBILE */
 
 @media (max-width: 768px) {
+
   .header-container {
-    padding: 0 16px;
+    min-height: 68px;
+    padding: 0 20px;
   }
 
-  .header-nav {
-    gap: 18px;
+  .desktop-nav {
+    display: none;
+  }
+
+  .burger-button {
+    display: flex;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    padding: 0 20px;
+
+    background: #ffffff;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      padding 0.35s ease,
+      visibility 0.35s ease;
+  }
+
+  .mobile-nav.active {
+    max-height: 320px;
+    padding: 15px 20px 20px;
+
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 14px;
+
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: 9px;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .mobile-nav a:hover {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  .mobile-nav .cart-count {
+    margin-left: auto;
+  }
+
+  /* LANGUAGE SWITCHER (MOBILE) */
+
+  .mobile-lang-switcher {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .mobile-lang-switcher button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-lang-switcher button.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
   }
 }
 
-@media (max-width: 600px) {
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
   .header-container {
-    min-height: 64px;
+    min-height: 62px;
     padding: 0 12px;
   }
 
@@ -138,76 +302,13 @@
     gap: 7px;
   }
 
-  .header-nav {
-    gap: 12px;
-  }
-
-  .header-nav a {
-    font-size: 14px;
-    gap: 5px;
-  }
-
-  .user-name span {
-    display: none;
-  }
-
-  .login-link {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .logout-button {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 380px) {
-  .header-container {
-    min-height: 58px;
-    padding: 0 8px;
-    gap: 6px;
-  }
-
-  .logo {
-    font-size: 17px;
-    gap: 5px;
-  }
-
   .logo svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 
-  .header-nav {
-    gap: 8px;
-  }
-
-  .header-nav a {
-    font-size: 12px;
-    gap: 4px;
-  }
-
-  .cart-count {
-    min-width: 18px;
-    height: 18px;
-    font-size: 11px;
-    padding: 0 4px;
-  }
-
-  .login-link {
-    padding: 6px 10px;
-    font-size: 12px;
-    border-radius: 7px;
-  }
-
-  .logout-button {
-    padding: 6px 8px;
-    font-size: 12px;
-    gap: 4px;
-  }
-
-  .logout-button span {
-    display: none;
+  .burger-button {
+    width: 39px;
+    height: 39px;
   }
 }

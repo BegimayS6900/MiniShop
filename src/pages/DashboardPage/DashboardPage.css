@@ -334,3 +334,107 @@
     justify-content: flex-start;
   }
 }
+
+
+.dashboard-order-customer {
+  margin-top: 16px;
+  padding: 15px;
+  background: #f8faff;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+}
+
+.dashboard-order-customer p {
+  margin: 6px 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-order-customer strong {
+  color: #1e293b;
+}
+
+
+
+/* Информация о профиле */
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row > svg {
+  flex-shrink: 0;
+  color: #2563eb;
+}
+
+.profile-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.profile-row span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.profile-row strong {
+  color: #172033;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Информация о покупателе в заказе */
+
+.dashboard-order-customer {
+  margin-top: 16px;
+  padding: 15px;
+  background: #f8faff;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+}
+
+.dashboard-order-customer p {
+  margin: 6px 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-order-customer strong {
+  color: #1e293b;
+}
+
+@media (max-width: 480px) {
+  .profile-row {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .profile-row strong {
+    font-size: 13px;
+  }
+
+  .dashboard-order-customer {
+    padding: 12px;
+  }
+}
+

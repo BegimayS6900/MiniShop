@@ -1,10 +1,12 @@
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { motion, AnimatePresence } from "framer-motion";
 import { registerUser } from "../../services/authService";
 import "./RegisterPage.css";
 
 const RegisterPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -25,87 +27,115 @@ const RegisterPage = () => {
     });
   };
 
- 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  try {
-    setLoading(true);
-    setError("");
-    setSuccess("");
+    try {
+      setLoading(true);
+      setError("");
+      setSuccess("");
 
-    await registerUser(form);
+      await registerUser(form);
 
-    setSuccess("Регистрация прошла успешно! Теперь войдите в аккаунт.");
+      setSuccess(t("auth.registerSuccess"));
 
-    setTimeout(() => {
-      navigate("/login");
-    }, 1500);
-
-  } catch (err) {
-    setError(err.message || "Ошибка регистрации");
-  } finally {
-    setLoading(false);
-  }
-};
-
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+    } catch (err) {
+      setError(err.message || t("auth.registerError"));
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <main className="auth-page">
-      <form className="auth-card" onSubmit={handleSubmit}>
-        <h1>Регистрация</h1>
-        <p className="auth-subtitle">
-          Заполните форму
-        </p>
+      <motion.form
+        className="auth-card"
+        onSubmit={handleSubmit}
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35 }}
+      >
+        <h1>{t("auth.registerTitle")}</h1>
+        <p className="auth-subtitle">{t("auth.registerSubtitle")}</p>
 
-        {error && <div className="auth-error">{error}</div>}
-        {success && <div className="auth-success">{success}</div>}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              className="auth-error"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              {error}
+            </motion.div>
+          )}
+          {success && (
+            <motion.div
+              className="auth-success"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              {success}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        <label>Имя</label>
+        <label>{t("auth.firstNameLabel")}</label>
         <input
           name="firstName"
           value={form.firstName}
           onChange={handleChange}
-          placeholder="Ваше имя"
+          placeholder={t("auth.firstNamePlaceholder")}
           required
         />
 
-        <label>Фамилия</label>
+        <label>{t("auth.lastNameLabel")}</label>
         <input
           name="lastName"
           value={form.lastName}
           onChange={handleChange}
-          placeholder="Ваша фамилия"
+          placeholder={t("auth.lastNamePlaceholder")}
           required
         />
 
-        <label>Username</label>
+        <label>{t("auth.usernameLabel")}</label>
         <input
           name="username"
           value={form.username}
           onChange={handleChange}
-          placeholder="Придумайте username"
+          placeholder={t("auth.createUsernamePlaceholder")}
           required
         />
 
-        <label>Пароль</label>
+        <label>{t("auth.passwordLabel")}</label>
         <input
           type="password"
           name="password"
           value={form.password}
           onChange={handleChange}
-          placeholder="Придумайте пароль"
+          placeholder={t("auth.createPasswordPlaceholder")}
           required
         />
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Отправка..." : "Зарегистрироваться"}
-        </button>
+        <motion.button
+          type="submit"
+          disabled={loading}
+          whileHover={!loading ? { scale: 1.02 } : {}}
+          whileTap={!loading ? { scale: 0.97 } : {}}
+        >
+          {loading ? t("auth.registering") : t("auth.registerButton")}
+        </motion.button>
 
         <p className="auth-footer">
-          Уже есть аккаунт? <Link to="/login">Войти</Link>
+          {t("auth.hasAccount")} <Link to="/login">{t("auth.loginLink")}</Link>
         </p>
-      </form>
+      </motion.form>
     </main>
   );
 };

@@ -1,23 +1,39 @@
-
 import React from "react";
 import { SearchX } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 
 const EmptyState = ({ onReset }) => {
+  const { t } = useTranslation();
+
   return (
-    <div className="empty-state">
-      <SearchX size={55} color="#94a3b8" />
+    <motion.div
+      className="empty-state"
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.3 }}
+    >
+      <motion.div
+        initial={{ y: -10 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
+      >
+        <SearchX size={55} color="#94a3b8" />
+      </motion.div>
 
-      <h2>Товары не найдены</h2>
+      <h2>{t("emptyState.title")}</h2>
 
-      <p>
-        Попробуйте изменить поисковый запрос
-        или выбрать другую категорию.
-      </p>
+      <p>{t("emptyState.description")}</p>
 
-      <button onClick={onReset}>
-        Сбросить фильтры
-      </button>
-    </div>
+      <motion.button
+        type="button"
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={onReset}
+      >
+        {t("emptyState.resetButton")}
+      </motion.button>
+    </motion.div>
   );
 };
 

@@ -1,10 +1,15 @@
-
 import React from "react";
+import { motion } from "framer-motion";
 import "./Skeleton.css";
 
 const Skeleton = () => {
   return (
-    <div className="skeleton-grid">
+    <motion.div
+      className="skeleton-grid"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+    >
       {Array.from({ length: 12 }).map((_, index) => (
         <div className="skeleton-card" key={index}>
           <div className="skeleton-image"></div>
@@ -18,7 +23,7 @@ const Skeleton = () => {
           </div>
         </div>
       ))}
-    </div>
+    </motion.div>
   );
 };
 

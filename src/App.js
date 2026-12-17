@@ -13,6 +13,7 @@ import {
 } from "./context/NotificationContext";
 
 import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
 import Notification from "./components/Notification/Notification";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
@@ -92,6 +93,8 @@ function App() {
                 element={<ProfilePage />}
               />
             </Routes>
+
+            <Footer/>
 
           </NotificationProvider>
         </CartProvider>
