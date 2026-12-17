@@ -1,3 +1,4 @@
+
 export const ru = {
   nav: {
     products: "Товары",
@@ -6,6 +7,7 @@ export const ru = {
     openMenu: "Открыть меню",
     closeMenu: "Закрыть меню",
   },
+
   products: {
     title: "Наши товары",
     subtitle: "Выбирай лучшие товары для себя",
@@ -26,10 +28,13 @@ export const ru = {
     addToCart: "+ Добавить в корзину",
     removeFromCart: "✓ Убрать из корзины",
   },
+
   notifications: {
     addedToCart: "{{title}} добавлен в корзину",
     removedFromCart: "{{title}} удалён из корзины",
+    close: "Закрыть уведомление",
   },
+
   categories: {
     beauty: "Красота",
     fragrances: "Парфюмерия",
@@ -56,7 +61,8 @@ export const ru = {
     "womens-shoes": "Женская обувь",
     "womens-watches": "Женские часы",
   },
-    footer: {
+
+  footer: {
     description:
       "MiniShop — интернет-магазин, где вы можете найти качественные товары по доступным ценам. Удобные покупки и быстрая доставка.",
     navigation: "Навигация",
@@ -75,22 +81,21 @@ export const ru = {
     rights: "Все права защищены.",
     backToTop: "Наверх",
   },
+
   emptyState: {
     title: "Товары не найдены",
-    description: "Попробуйте изменить поисковый запрос или выбрать другую категорию.",
+    description:
+      "Попробуйте изменить поисковый запрос или выбрать другую категорию.",
     resetButton: "Сбросить фильтры",
   },
-    notifications: {
-    addedToCart: "{{title}} добавлен в корзину",
-    removedFromCart: "{{title}} удалён из корзины",
-    close: "Закрыть уведомление",
-  },
+
   pagination: {
     previous: "Назад",
     next: "Вперёд",
     prevAria: "Предыдущая страница",
     nextAria: "Следующая страница",
   },
+
   cart: {
     emptyTitle: "Корзина пуста",
     emptyDescription: "Добавьте товары, чтобы оформить покупку.",
@@ -102,6 +107,7 @@ export const ru = {
     checkout: "Оформить заказ",
     continueShopping: "Продолжить покупки",
   },
+
   checkout: {
     saveError: "Не удалось сохранить заказ",
     successTitle: "🎉 Заказ оформлен!",
@@ -125,6 +131,7 @@ export const ru = {
     total: "Итого:",
     submitOrder: "Подтвердить заказ",
   },
+
   dashboard: {
     label: "ЛИЧНЫЙ КАБИНЕТ",
     greeting: "Привет, {{name}}!",
@@ -162,6 +169,7 @@ export const ru = {
     total: "Итого:",
     viewAllOrders: "Посмотреть все заказы →",
   },
+
   auth: {
     loginTitle: "Вход",
     loginSubtitle: "Войдите в свой аккаунт",
@@ -174,7 +182,24 @@ export const ru = {
     loginButton: "Войти",
     noAccount: "Нет аккаунта?",
     registerLink: "Регистрация",
+
+    registerTitle: "Регистрация",
+    registerSubtitle: "Заполните форму",
+    registerSuccess:
+      "Регистрация прошла успешно! Теперь войдите в аккаунт.",
+    registerError: "Ошибка регистрации",
+    firstNameLabel: "Имя",
+    firstNamePlaceholder: "Ваше имя",
+    lastNameLabel: "Фамилия",
+    lastNamePlaceholder: "Ваша фамилия",
+    createUsernamePlaceholder: "Придумайте username",
+    createPasswordPlaceholder: "Придумайте пароль",
+    registering: "Отправка...",
+    registerButton: "Зарегистрироваться",
+    hasAccount: "Уже есть аккаунт?",
+    loginLink: "Войти",
   },
+
   orders: {
     backToDashboard: "Назад в кабинет",
     title: "Мои заказы",
@@ -196,6 +221,7 @@ export const ru = {
     product: "Товар",
     totalAmount: "Итоговая сумма:",
   },
+
   productDetails: {
     loadError: "Не удалось загрузить товар. Попробуйте ещё раз.",
     loading: "Загрузка товара...",
@@ -238,23 +264,4 @@ export const ru = {
     logoutSectionSubtitle: "Завершить текущий сеанс MiniShop.",
     logoutButton: "Выйти из аккаунта",
   },
-
-  auth: {
-    // ... ключи из LoginPage ...
-    registerTitle: "Регистрация",
-    registerSubtitle: "Заполните форму",
-    registerSuccess: "Регистрация прошла успешно! Теперь войдите в аккаунт.",
-    registerError: "Ошибка регистрации",
-    firstNameLabel: "Имя",
-    firstNamePlaceholder: "Ваше имя",
-    lastNameLabel: "Фамилия",
-    lastNamePlaceholder: "Ваша фамилия",
-    createUsernamePlaceholder: "Придумайте username",
-    createPasswordPlaceholder: "Придумайте пароль",
-    registering: "Отправка...",
-    registerButton: "Зарегистрироваться",
-    hasAccount: "Уже есть аккаунт?",
-    loginLink: "Войти",
-  },
-
 };

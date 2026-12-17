@@ -1,3 +1,4 @@
+
 export const en = {
   nav: {
     products: "Products",
@@ -6,6 +7,7 @@ export const en = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
+
   products: {
     title: "Our Products",
     subtitle: "Choose the best products for yourself",
@@ -26,10 +28,13 @@ export const en = {
     addToCart: "+ Add to cart",
     removeFromCart: "✓ Remove from cart",
   },
+
   notifications: {
     addedToCart: "{{title}} added to cart",
     removedFromCart: "{{title}} removed from cart",
+    close: "Close notification",
   },
+
   categories: {
     beauty: "Beauty",
     fragrances: "Fragrances",
@@ -56,7 +61,8 @@ export const en = {
     "womens-shoes": "Women's Shoes",
     "womens-watches": "Women's Watches",
   },
-    footer: {
+
+  footer: {
     description:
       "MiniShop is an online store where you can find quality products at affordable prices. Convenient shopping and fast delivery.",
     navigation: "Navigation",
@@ -75,22 +81,21 @@ export const en = {
     rights: "All rights reserved.",
     backToTop: "Back to top",
   },
-    emptyState: {
+
+  emptyState: {
     title: "No products found",
-    description: "Try changing your search query or selecting a different category.",
+    description:
+      "Try changing your search query or selecting a different category.",
     resetButton: "Reset filters",
   },
-    notifications: {
-    addedToCart: "{{title}} added to cart",
-    removedFromCart: "{{title}} removed from cart",
-    close: "Close notification",
-  },
+
   pagination: {
     previous: "Previous",
     next: "Next",
     prevAria: "Previous page",
     nextAria: "Next page",
   },
+
   cart: {
     emptyTitle: "Your cart is empty",
     emptyDescription: "Add products to proceed with your purchase.",
@@ -102,6 +107,7 @@ export const en = {
     checkout: "Checkout",
     continueShopping: "Continue shopping",
   },
+
   checkout: {
     saveError: "Failed to save order",
     successTitle: "🎉 Order placed!",
@@ -125,7 +131,8 @@ export const en = {
     total: "Total:",
     submitOrder: "Confirm order",
   },
-dashboard: {
+
+  dashboard: {
     label: "PERSONAL ACCOUNT",
     greeting: "Hello, {{name}}!",
     welcome: "Welcome to MiniShop.",
@@ -162,6 +169,7 @@ dashboard: {
     total: "Total:",
     viewAllOrders: "View all orders →",
   },
+
   auth: {
     loginTitle: "Login",
     loginSubtitle: "Sign in to your account",
@@ -174,7 +182,24 @@ dashboard: {
     loginButton: "Sign In",
     noAccount: "Don't have an account?",
     registerLink: "Register",
+
+    registerTitle: "Register",
+    registerSubtitle: "Fill out the form",
+    registerSuccess:
+      "Registration successful! Now sign in to your account.",
+    registerError: "Registration error",
+    firstNameLabel: "First Name",
+    firstNamePlaceholder: "Your first name",
+    lastNameLabel: "Last Name",
+    lastNamePlaceholder: "Your last name",
+    createUsernamePlaceholder: "Create a username",
+    createPasswordPlaceholder: "Create a password",
+    registering: "Submitting...",
+    registerButton: "Sign Up",
+    hasAccount: "Already have an account?",
+    loginLink: "Sign In",
   },
+
   orders: {
     backToDashboard: "Back to dashboard",
     title: "My Orders",
@@ -196,6 +221,7 @@ dashboard: {
     product: "Product",
     totalAmount: "Total amount:",
   },
+
   productDetails: {
     loadError: "Failed to load product. Please try again.",
     loading: "Loading product...",
@@ -238,22 +264,4 @@ dashboard: {
     logoutSectionSubtitle: "End current MiniShop session.",
     logoutButton: "Log out",
   },
-  auth: {
-    // ... ключи из LoginPage ...
-    registerTitle: "Register",
-    registerSubtitle: "Fill out the form",
-    registerSuccess: "Registration successful! Now sign in to your account.",
-    registerError: "Registration error",
-    firstNameLabel: "First Name",
-    firstNamePlaceholder: "Your first name",
-    lastNameLabel: "Last Name",
-    lastNamePlaceholder: "Your last name",
-    createUsernamePlaceholder: "Create a username",
-    createPasswordPlaceholder: "Create a password",
-    registering: "Submitting...",
-    registerButton: "Sign Up",
-    hasAccount: "Already have an account?",
-    loginLink: "Sign In",
-  },
-
 };
